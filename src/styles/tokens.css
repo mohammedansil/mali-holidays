@@ -1,0 +1,62 @@
+/* ───────── Mali Holidays design system ─────────
+   Archetype: Warm Editorial. Accent taken from the logo red (#9b1e23).
+   One accent (red) + one earth tone (laterite) only. */
+:root {
+  /* surfaces */
+  --cream: oklch(0.962 0.014 82);
+  --paper: oklch(0.982 0.008 85);
+  --sand: oklch(0.915 0.025 75);
+  --night: oklch(0.2 0.018 40);
+
+  /* ink — 4 levels, all ≥ 4.5:1 on cream except --ink-4 (decorative only) */
+  --ink: oklch(0.2 0.018 40);
+  --ink-2: oklch(0.38 0.02 45);
+  --ink-3: oklch(0.5 0.02 50);
+  --ink-4: oklch(0.7 0.02 60);
+
+  /* accents */
+  --red: oklch(0.45 0.16 24);
+  --red-deep: oklch(0.36 0.13 24);
+  --red-soft: oklch(0.45 0.16 24 / 0.1);
+  --laterite: oklch(0.62 0.11 48);
+
+  --line: oklch(0.2 0.018 40 / 0.09);
+  --line-strong: oklch(0.2 0.018 40 / 0.18);
+
+  /* type */
+  --f-display: 'Fraunces Variable', 'Noto Serif Malayalam', Georgia, serif;
+  --f-body: 'Manrope Variable', 'Anek Malayalam Variable', system-ui, sans-serif;
+  --f-ml-display: 'Noto Serif Malayalam', 'Fraunces Variable', serif;
+  --f-ml-body: 'Anek Malayalam Variable', 'Manrope Variable', sans-serif;
+
+  --t-hero: clamp(3.4rem, 11.5vw, 13rem);
+  --t-h1: clamp(2.6rem, 7vw, 7.5rem);
+  --t-h2: clamp(2rem, 4.6vw, 4.6rem);
+  --t-h3: clamp(1.4rem, 2.2vw, 2rem);
+  --t-lead: clamp(1.25rem, 2.1vw, 1.9rem);
+  --t-body: clamp(1.0625rem, 1.1vw, 1.1875rem);
+  --t-small: 0.875rem;
+  --t-label: 0.75rem;
+
+  /* spacing — deliberately uneven section rhythm */
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --s-xs: 0.5rem;
+  --s-sm: 1rem;
+  --s-md: 2rem;
+  --s-lg: clamp(4rem, 8vw, 8rem);
+  --s-xl: clamp(6rem, 14vw, 14rem);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --d-micro: 150ms;
+  --d-sm: 250ms;
+  --d-md: 400ms;
+  --d-lg: 600ms;
+
+  --radius: 2px;
+  --radius-pill: 999px;
+}
+
+/* The site is a warm, light editorial piece by design; the night band is a section, not a theme. */
