@@ -23,7 +23,7 @@ export default function Manifesto() {
   }, [lang]);
 
   return (
-    <section className="manifesto wrap" ref={root}>
+    <section className="manifesto wrap" ref={root} data-sound="dawn">
       <div className="manifesto__wing" aria-hidden="true"><Logo size={180} ring="transparent" mark="var(--red-soft)" /></div>
       <p className="manifesto__text">
         {t.manifesto.split(' ').map((w, i) => (<span className="manifesto__w" key={i}>{w} </span>))}

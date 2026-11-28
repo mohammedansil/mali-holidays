@@ -9,6 +9,7 @@ import Vehicle from '../components/Vehicle.jsx';
 import Magnetic from '../components/Magnetic.jsx';
 import { Arrow } from '../components/Icons.jsx';
 import NotFound from './NotFound.jsx';
+import Weather from '../components/Weather.jsx';
 import { gsap, reduced } from '../lib/motion.js';
 
 export function MiniMap({ stops, className = '' }) {
@@ -66,7 +67,7 @@ export default function RoutePage() {
         title={[t.route.from, `→ ${r[lang]}`]}
         aside={<Magnetic><button className="btn btn--red" onClick={() => plan({ to: r[lang], type: r.cat === 'pilgrim' ? 'pilgrim' : 'family' })}>{t.route.cta} <Arrow /></button></Magnetic>}
       />
-      <section className="rpage wrap">
+      <section className="rpage wrap" data-sound="rain">
         <div className="rpage__map"><MiniMap stops={r.stops} /></div>
         <div className="rpage__facts">
           <dl>
@@ -75,6 +76,7 @@ export default function RoutePage() {
             {season && <div><dt>{t.route.season}</dt><dd className="rpage__season">{season[lang]}</dd></div>}
           </dl>
           <p className="rpage__note">{t.route.note}</p>
+          <Weather at={r.stops[r.stops.length - 1]} place={r[lang].split(' – ').pop()} />
           {r.photo && <figure className="rpage__photo"><img src={r.photo} alt={`${r.en} — Mali Holidays`} loading="lazy" /></figure>}
         </div>
       </section>

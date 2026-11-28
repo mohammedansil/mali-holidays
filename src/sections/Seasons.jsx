@@ -29,7 +29,7 @@ export default function Seasons({ only }) {
   const go = (s) => plan({ type: s.type, to: s.to });
 
   return (
-    <section className={`seasons ${only ? 'seasons--compact' : ''}`} id="seasons" ref={root} aria-labelledby="seasons-title">
+    <section className={`seasons ${only ? 'seasons--compact' : ''}`} id="seasons" ref={root} data-sound="rain" aria-labelledby="seasons-title">
       {!only && (
         <div className="wrap seasons__head">
           <span className="label">{t.seasons.eyebrow}</span>

@@ -18,7 +18,8 @@ for (const url of ALL_PATHS) {
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(m.title)}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(m.description)}`)
     .replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}${m.image}`)
-    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${canonical(url)}`);
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${canonical(url)}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${canonical(url)}`);
   const out = url === '/' ? path.join(dist, 'index.html') : path.join(dist, url, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);

@@ -1,5 +1,6 @@
 // Phase 2 data: slugs, seasons (owner-confirmed months), places for the trip builder, FAQ questions.
 import { FLEET, HOME, ROUTES } from './data.js';
+import { PUBLISHED_GUIDES } from './guides.js';
 
 export const SITE = 'https://maliholidays.com';
 
@@ -22,14 +23,20 @@ export const tripBySlug = (s) => TRIP_PAGES.find((t) => t.slug === s);
 
 // Busy seasons — months are 0-based. Confirmed by owner on 2026-11-28.
 export const SEASONS = [
-  { id: 'sabarimala', months: [10, 11, 0], type: 'pilgrim', to: 'Sabarimala', en: 'Sabarimala season', ml: 'ശബരിമല സീസൺ' },
-  { id: 'nalambalam', months: [6, 7], type: 'pilgrim', to: 'Nalambalam', en: 'Nalambalam (Karkidakam)', ml: 'നാലമ്പല ദർശനം (കർക്കിടകം)' },
-  { id: 'velankanni', months: [7, 8], type: 'pilgrim', to: 'Velankanni', en: 'Velankanni feast', ml: 'വേളാങ്കണ്ണി പെരുന്നാൾ' },
-  { id: 'schools', months: [10, 11, 0, 1], type: 'school', to: '', en: 'School & college tours', ml: 'സ്കൂൾ & കോളേജ് ടൂറുകൾ' },
-  { id: 'weddings', months: [7, 8, 0, 1, 2, 3, 4], type: 'wedding', to: '', en: 'Wedding season', ml: 'കല്യാണ സീസൺ' },
-  { id: 'summer', months: [3, 4], type: 'family', to: '', en: 'Summer vacation trips', ml: 'വേനലവധി യാത്രകൾ' },
-  { id: 'holidays', months: [7, 8, 11], type: 'family', to: '', en: 'Onam & Christmas holidays', ml: 'ഓണം & ക്രിസ്മസ് അവധി' },
+  { id: 'sabarimala', msg: { en: 'Sabarimala season is on — book your vehicle early', ml: 'ശബരിമല സീസൺ തുടങ്ങി — വാഹനം നേരത്തെ ബുക്ക് ചെയ്യൂ' }, months: [10, 11, 0], type: 'pilgrim', to: 'Sabarimala', en: 'Sabarimala season', ml: 'ശബരിമല സീസൺ' },
+  { id: 'nalambalam', msg: { en: 'Nalambalam month — plan your four-temple darshan', ml: 'നാലമ്പല ദർശന മാസം — യാത്ര ഇപ്പോൾ പ്ലാൻ ചെയ്യൂ' }, months: [6, 7], type: 'pilgrim', to: 'Nalambalam', en: 'Nalambalam (Karkidakam)', ml: 'നാലമ്പല ദർശനം (കർക്കിടകം)' },
+  { id: 'velankanni', msg: { en: 'Velankanni feast season — book before the rush', ml: 'വേളാങ്കണ്ണി പെരുന്നാൾ — തിരക്കിന് മുൻപ് ബുക്ക് ചെയ്യൂ' }, months: [7, 8], type: 'pilgrim', to: 'Velankanni', en: 'Velankanni feast', ml: 'വേളാങ്കണ്ണി പെരുന്നാൾ' },
+  { id: 'schools', msg: { en: 'School & college tour season — plan your study tour', ml: 'സ്കൂൾ & കോളേജ് ടൂർ സീസൺ — പഠനയാത്ര പ്ലാൻ ചെയ്യൂ' }, months: [10, 11, 0, 1], type: 'school', to: '', en: 'School & college tours', ml: 'സ്കൂൾ & കോളേജ് ടൂറുകൾ' },
+  { id: 'weddings', msg: { en: 'Wedding season — get the whole family there together', ml: 'കല്യാണ സീസൺ — കുടുംബം മുഴുവൻ ഒരുമിച്ച് എത്താം' }, months: [7, 8, 0, 1, 2, 3, 4], type: 'wedding', to: '', en: 'Wedding season', ml: 'കല്യാണ സീസൺ' },
+  { id: 'summer', msg: { en: 'Summer holidays — time for the family trip', ml: 'വേനലവധി — കുടുംബയാത്രയ്ക്ക് സമയമായി' }, months: [3, 4], type: 'family', to: '', en: 'Summer vacation trips', ml: 'വേനലവധി യാത്രകൾ' },
+  { id: 'holidays', msg: { en: 'Onam & Christmas holidays — book your family tour', ml: 'ഓണം & ക്രിസ്മസ് അവധി — കുടുംബയാത്ര ബുക്ക് ചെയ്യൂ' }, months: [7, 8, 11], type: 'family', to: '', en: 'Onam & Christmas holidays', ml: 'ഓണം & ക്രിസ്മസ് അവധി' },
 ];
+// The season to feature on the home page this month (first match wins), on the client only.
+export function featuredSeason(month) {
+  return SEASONS.find((s) => s.months.includes(month)) || null;
+}
+export const keralaMonth = () => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', month: 'numeric' }).format(new Date()) - 1;
+
 export const MONTHS = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
   ml: ['ജനു', 'ഫെബ്', 'മാർ', 'ഏപ്രി', 'മേയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗ', 'സെപ്', 'ഒക്ടോ', 'നവം', 'ഡിസം'],
@@ -106,4 +113,5 @@ export const ALL_PATHS = [
   ...FLEET.map((v) => `/fleet/${vehicleSlug(v)}`),
   ...TRIP_PAGES.map((t) => `/trips/${t.slug}`),
   ...ROUTES.map((r) => `/routes/${routeSlug(r)}`),
+  ...(PUBLISHED_GUIDES.length ? ['/guides', ...PUBLISHED_GUIDES.map((g) => `/guides/${g.slug}`)] : []),
 ];

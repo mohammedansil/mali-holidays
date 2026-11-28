@@ -33,7 +33,7 @@ export default function Fleet() {
   }, [lang]);
 
   return (
-    <section className="fleet" id="fleet" ref={root}>
+    <section className="fleet" id="fleet" ref={root} data-sound="road">
       <div className="fleet__track" ref={track}>
         <header className="fleet__intro">
           <span className="label">{t.fleet.eyebrow}</span>

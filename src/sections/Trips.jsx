@@ -17,7 +17,7 @@ export default function Trips() {
   const { plan } = usePlan();
   const [open, setOpen] = useState(0);
   return (
-    <section className="trips" aria-labelledby="trips-title">
+    <section className="trips" aria-labelledby="trips-title" data-sound="road">
       <div className="wrap trips__head">
         <span className="label" id="trips-title">{t.trips.eyebrow}</span>
       </div>

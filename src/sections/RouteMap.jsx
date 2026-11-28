@@ -47,7 +47,7 @@ export default function RouteMap() {
   const shown = (r) => cat === 'all' || r.cat === cat;
 
   return (
-    <section className="rmap" id="routes" ref={root} aria-labelledby="routes-title">
+    <section className="rmap" id="routes" ref={root} data-sound="rain" aria-labelledby="routes-title">
       <div className="rmap__head wrap">
         <span className="label">{t.routes.eyebrow}</span>
         <h2 className="display" id="routes-title">{t.routes.title}</h2>

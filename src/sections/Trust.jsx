@@ -25,7 +25,7 @@ export default function Trust() {
   }, [lang]);
 
   return (
-    <section className="trust" id="trust" ref={root} aria-labelledby="trust-title">
+    <section className="trust" id="trust" ref={root} data-sound="night" aria-labelledby="trust-title">
       <div className="wrap">
         <span className="label">{t.trust.eyebrow}</span>
         <h2 className="display" id="trust-title">{t.trust.title}</h2>

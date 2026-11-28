@@ -55,7 +55,7 @@ export default function Matcher() {
   const pct = ((people - 1) / (MAX - 1)) * 100;
 
   return (
-    <section className="matcher" id="matcher" aria-labelledby="matcher-q">
+    <section className="matcher" id="matcher" data-sound="road" aria-labelledby="matcher-q">
       <div className="matcher__head wrap">
         <span className="label">{t.matcher.eyebrow}</span>
         <h2 className="display matcher__q" id="matcher-q">{t.matcher.q}</h2>

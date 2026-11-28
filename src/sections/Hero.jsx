@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { featuredSeason, keralaMonth } from '../data2.js';
+import { usePlan } from '../state.jsx';
 import { useLang } from '../i18n.jsx';
 import { CONTACT, FLEET, ROUTES } from '../data.js';
 import Vehicle from '../components/Vehicle.jsx';
@@ -9,6 +11,9 @@ import { gsap, reduced, scrollToId } from '../lib/motion.js';
 export default function Hero({ ready }) {
   const { t, lang } = useLang();
   const root = useRef(null);
+  const { plan } = usePlan();
+  const [season, setSeason] = useState(null);
+  useEffect(() => { setSeason(featuredSeason(keralaMonth())); }, []);
 
   // Intro once the loader lifts
   useEffect(() => {
@@ -41,7 +46,7 @@ export default function Hero({ ready }) {
   const names = ROUTES.map((r) => r[lang]);
 
   return (
-    <section className="hero" id="top" ref={root}>
+    <section className="hero" id="top" ref={root} data-sound="dawn">
       <div className="hero__sun" aria-hidden="true" />
       <div className="hero__meta wrap">
         <span className="label"><span className="hero__day">{t.hero.eyebrow}</span><span className="hero__night">{t.night.eyebrow}</span></span>
@@ -51,6 +56,15 @@ export default function Hero({ ready }) {
           <li><strong>24h</strong><span>{t.hero.stats[2]}</span></li>
         </ul>
       </div>
+
+      {season && (
+        <div className="wrap hero__season-wrap">
+          <button className="hero__season" onClick={() => plan({ type: season.type, to: season.to })} data-cursor="Plan">
+            <span className="hero__season-dot" aria-hidden="true" />
+            {season.msg[lang]} <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      )}
 
       <h1 className="hero__title display wrap">
         <span className="line-mask hero__l1"><span className="line-inner">{t.hero.l1}</span></span>

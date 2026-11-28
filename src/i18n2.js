@@ -1,7 +1,7 @@
 // Phase 2 strings. Malayalam drafted by Claude — OWNER TO REVIEW.
 export const T2 = {
   en: {
-    nav2: { trips: 'Trips', builder: 'Trip builder', faq: 'FAQ', home: 'Home' },
+    nav2: { trips: 'Trips', builder: 'Trip builder', faq: 'FAQ', home: 'Home', guides: 'Guides' },
     night: { eyebrow: 'It’s late — we’re still awake · open 24 hours', toggle: 'Switch day / night' },
     vehicle: {
       back: 'All vehicles',
@@ -79,6 +79,16 @@ export const T2 = {
       hint: 'Post it in your group’s WhatsApp so everyone knows the plan.',
       by: 'Travelling with Mali Holidays',
     },
+    guide: {
+      eyebrow: 'Trip guide',
+      all: 'All guides',
+      index: 'Trip guides',
+      indexSub: 'Practical notes for planning a group trip from Irinjalakuda.',
+      read: 'Read guide',
+      cta: 'Plan this trip with us',
+      draft: 'DRAFT — not public yet. Check the facts, then set draft: false in src/guides.js.',
+      mlNote: '',
+    },
     faq: {
       eyebrow: 'Questions',
       title: 'Good to know.',
@@ -98,7 +108,7 @@ export const T2 = {
     },
   },
   ml: {
-    nav2: { trips: 'യാത്രകൾ', builder: 'ട്രിപ്പ് ബിൽഡർ', faq: 'ചോദ്യങ്ങൾ', home: 'ഹോം' },
+    nav2: { trips: 'യാത്രകൾ', builder: 'ട്രിപ്പ് ബിൽഡർ', faq: 'ചോദ്യങ്ങൾ', home: 'ഹോം', guides: 'ഗൈഡുകൾ' },
     night: { eyebrow: 'രാത്രിയായി — ഞങ്ങൾ ഉണർന്നിരിപ്പുണ്ട് · 24 മണിക്കൂറും', toggle: 'പകൽ / രാത്രി മാറ്റുക' },
     vehicle: {
       back: 'എല്ലാ വാഹനങ്ങളും',
@@ -175,6 +185,16 @@ export const T2 = {
       native: 'ഷെയർ ചെയ്യാം',
       hint: 'എല്ലാവരും അറിയാൻ നിങ്ങളുടെ ഗ്രൂപ്പ് വാട്സ്ആപ്പിൽ ഇടൂ.',
       by: 'Mali Holidays-നൊപ്പം യാത്ര',
+    },
+    guide: {
+      eyebrow: 'യാത്രാ ഗൈഡ്',
+      all: 'എല്ലാ ഗൈഡുകളും',
+      index: 'യാത്രാ ഗൈഡുകൾ',
+      indexSub: 'ഇരിങ്ങാലക്കുടയിൽ നിന്ന് സംഘയാത്ര പ്ലാൻ ചെയ്യാനുള്ള പ്രായോഗിക കുറിപ്പുകൾ.',
+      read: 'ഗൈഡ് വായിക്കാം',
+      cta: 'ഈ യാത്ര ഞങ്ങളോടൊപ്പം പ്ലാൻ ചെയ്യാം',
+      draft: 'ഡ്രാഫ്റ്റ് — ഇതുവരെ പ്രസിദ്ധീകരിച്ചിട്ടില്ല.',
+      mlNote: 'ഈ ഗൈഡിന്റെ മലയാളം പതിപ്പ് ഉടൻ വരും.',
     },
     faq: {
       eyebrow: 'ചോദ്യങ്ങൾ',

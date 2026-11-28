@@ -7,6 +7,8 @@ import { useLang } from '../i18n.jsx';
 import { useTime } from '../state.jsx';
 import { CONTACT } from '../data.js';
 import { gsap, reduced, scrollToId } from '../lib/motion.js';
+import { onSound, setSound, soundOn } from '../lib/sound.js';
+import { track } from '../lib/track.js';
 
 export const waLink = (text) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 
@@ -33,6 +35,20 @@ export function Loader({ onDone }) {
       <Logo size={120} />
       <p className="loader__line">{t.loader} <span ref={num}>0</span></p>
     </div>
+  );
+}
+
+function SoundBtn({ label }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { setOn(soundOn()); return onSound(setOn); }, []);
+  return (
+    <button className={`soundbtn ${on ? 'is-on' : ''}`} onClick={() => { setSound(!on); if (!on) track('sound'); }} aria-pressed={on} aria-label={label} title={label} data-cursor={on ? '🔇' : '🔊'}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" />
+        {on ? <><path d="M15.5 9a4 4 0 0 1 0 6" /><path d="M18 6.5a7.5 7.5 0 0 1 0 11" /></> : <path d="M16 9.5l5 5M21 9.5l-5 5" />}
+      </svg>
+      <span className="soundbtn__bars" aria-hidden="true"><i /><i /><i /></span>
+    </button>
   );
 }
 
@@ -77,6 +93,7 @@ export function Nav() {
         <Link to="/faq" aria-current={here('/faq')} viewTransition>{t.nav2.faq}</Link>
       </nav>
       <div className="nav__end">
+        <SoundBtn label={t.scene.sound} />
         <button className="daynight" onClick={toggle} aria-label={t.night.toggle} title={t.night.toggle} data-cursor={night ? '☀' : '☾'}>
           <SunMoon night={night} />
         </button>

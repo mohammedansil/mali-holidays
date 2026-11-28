@@ -3,6 +3,7 @@ import { useLang } from '../i18n.jsx';
 import { FLEET } from '../data.js';
 import { gsap, reduced } from '../lib/motion.js';
 import { usePlan } from '../state.jsx';
+import { sfx } from '../lib/sound.js';
 import { Arrow } from '../components/Icons.jsx';
 
 // Illustrative seat plan (top-down). Not an exact layout of each vehicle.
@@ -53,11 +54,11 @@ export default function Inside({ fixed }) {
     gsap.fromTo(grid.current.querySelectorAll('.seat'), { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, stagger: { each: 0.012, from: 'start' }, duration: 0.5, ease: 'back.out(2)' });
   }, [v.seats]);
 
-  const toggle = (n) => setPicked((p) => { const s = new Set(p); s.has(n) ? s.delete(n) : s.add(n); return s; });
+  const toggle = (n) => (sfx('click'), setPicked((p) => { const s = new Set(p); s.has(n) ? s.delete(n) : s.add(n); return s; }));
   const fillAll = () => setPicked(new Set(Array.from({ length: v.seats }, (_, i) => i + 1)));
 
   return (
-    <section className={`inside ${fixed ? 'inside--fixed' : ''}`} id="inside" aria-labelledby="inside-title">
+    <section className={`inside ${fixed ? 'inside--fixed' : ''}`} id="inside" aria-labelledby="inside-title" data-sound="road">
       <div className="inside__copy wrap">
         <span className="label">{t.inside.eyebrow}</span>
         <h2 className="display" id="inside-title">{t.inside.title}</h2>

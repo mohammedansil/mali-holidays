@@ -3,11 +3,14 @@ import { Link } from 'react-router-dom';
 import { useLang } from '../i18n.jsx';
 import { usePlan, useTime } from '../state.jsx';
 import { CONTACT } from '../data.js';
+import { PUBLISHED_GUIDES } from '../guides.js';
 import Logo from '../components/Logo.jsx';
 import Vehicle from '../components/Vehicle.jsx';
 import { Insta, Phone, WhatsApp } from '../components/Icons.jsx';
 import { waLink } from '../components/Chrome.jsx';
 import { coarse, gsap, reduced } from '../lib/motion.js';
+import { onSound, setSound, sfx, soundOn } from '../lib/sound.js';
+import { track } from '../lib/track.js';
 
 // Sky colours by Kerala hour: [top, bottom]
 function skyFor(h) {
@@ -15,22 +18,6 @@ function skyFor(h) {
   if (h >= 17.5) return ['#2b2a55', '#e07a4f'];               // dusk
   if (h < 7) return ['#2b2f5c', '#e7a173'];                   // dawn
   return ['#3b3566', '#d9825a'];                              // day → warm dusk version of the scene
-}
-
-// Synthesised two-tone horn (no audio file). Only plays after a user gesture.
-function honk() {
-  try {
-    const A = window.AudioContext || window.webkitAudioContext; const ctx = new A();
-    [370, 466].forEach((f) => {
-      const o = ctx.createOscillator(); const g = ctx.createGain();
-      o.type = 'sawtooth'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.03);
-      g.gain.setValueAtTime(0.12, ctx.currentTime + 0.18); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
-      o.connect(lp).connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.55);
-    });
-    setTimeout(() => ctx.close(), 800);
-  } catch { /* audio unavailable */ }
 }
 
 function rand(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
@@ -52,7 +39,8 @@ export default function Footer() {
   const { t, lang, setLang } = useLang();
   const { plan } = usePlan();
   const { hour, night } = useTime();
-  const [sound, setSound] = useState(false);
+  const [sound, setSnd] = useState(false);
+  useEffect(() => { setSnd(soundOn()); return onSound(setSnd); }, []);
   const [lit, setLit] = useState(false);
   const [tip, setTip] = useState('');
   const root = useRef(null);
@@ -131,7 +119,7 @@ export default function Footer() {
   const hot = (label) => ({ onPointerEnter: () => setTip(label), onPointerLeave: () => setTip(''), onFocus: () => setTip(label), onBlur: () => setTip('') });
 
   return (
-    <footer className={`foot ${night ? 'is-night' : ''}`} ref={root}>
+    <footer className={`foot ${night ? 'is-night' : ''}`} ref={root} data-sound="night">
       <div className="scene" ref={scene} style={{ '--sky-top': top, '--sky-bottom': bottom }}>
         <svg className="scene__svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label={t.scene.home}>
           <defs>
@@ -212,8 +200,8 @@ export default function Footer() {
         <p className={`scene__tip ${tip ? 'is-on' : ''}`} aria-hidden="true">{tip}</p>
 
         <div className="scene__controls">
-          <button onClick={() => setSound((s) => !s)} aria-pressed={sound} className="chip chip--dark">{t.scene.sound}: {sound ? t.scene.on : t.scene.off}</button>
-          <button onClick={() => { if (sound) honk(); gsap.fromTo('.scene__bus', { y: 0 }, { y: -6, yoyo: true, repeat: 3, duration: 0.07 }); }} className="chip chip--dark" data-cursor="📯">{t.scene.horn}</button>
+          <button onClick={() => { const on = !sound; setSound(on); if (on) track('sound'); }} aria-pressed={sound} className="chip chip--dark">{t.scene.sound}: {sound ? t.scene.on : t.scene.off}</button>
+          <button onClick={() => { sfx('horn'); gsap.fromTo('.scene__bus', { y: 0 }, { y: -6, yoyo: true, repeat: 3, duration: 0.07 }); }} className="chip chip--dark" data-cursor="📯">{t.scene.horn}</button>
         </div>
       </div>
 
@@ -237,6 +225,7 @@ export default function Footer() {
           <Link to="/fleet" viewTransition>{t.nav.fleet}</Link>
           <Link to="/trip-builder" viewTransition>{t.nav2.builder}</Link>
           <Link to="/faq" viewTransition>{t.nav2.faq}</Link>
+          {PUBLISHED_GUIDES.length > 0 && <Link to="/guides" viewTransition>{t.nav2.guides}</Link>}
           <a href={CONTACT.google} target="_blank" rel="noopener">Google ↗</a>
         </nav>
       </div>

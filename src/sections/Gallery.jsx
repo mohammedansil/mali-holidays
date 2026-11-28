@@ -64,7 +64,7 @@ export default function Gallery() {
   const untilt = (e) => gsap.to(e.currentTarget, { rotateY: 0, rotateX: 0, duration: 0.8, ease: 'elastic.out(1,0.5)' });
 
   return (
-    <section className="gallery" aria-labelledby="gallery-title">
+    <section className="gallery" aria-labelledby="gallery-title" data-sound="road">
       <div className="wrap gallery__head">
         <div>
           <span className="label">{t.gallery.eyebrow}</span>

@@ -13,9 +13,12 @@ import TripPage from './pages/TripPage.jsx';
 import RoutePage from './pages/RoutePage.jsx';
 import BuilderPage from './pages/BuilderPage.jsx';
 import FaqPage from './pages/FaqPage.jsx';
+import { GuidePage, GuidesIndex } from './pages/GuidePages.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { ScrollTrigger, scrollToId, scrollTop, startSmoothScroll } from './lib/motion.js';
 import { useMeta } from './seo.js';
+import { autoTrack } from './lib/track.js';
+import { rescan } from './lib/sound.js';
 
 const useIso = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -24,7 +27,7 @@ function ScrollManager() {
   useIso(() => {
     if (hash) requestAnimationFrame(() => setTimeout(() => scrollToId(hash.slice(1)), 60));
     else scrollTop();
-    const id = setTimeout(() => ScrollTrigger.refresh(), 120);
+    const id = setTimeout(() => { ScrollTrigger.refresh(); rescan(); }, 120);
     return () => clearTimeout(id);
   }, [pathname, hash]);
   return null;
@@ -38,7 +41,7 @@ function Meta() {
 
 export default function App() {
   const [ready, setReady] = useState(false);
-  useEffect(() => { startSmoothScroll(); }, []);
+  useEffect(() => { startSmoothScroll(); return autoTrack(); }, []);
   useEffect(() => { if (ready) ScrollTrigger.refresh(); }, [ready]);
 
   return (
@@ -59,6 +62,8 @@ export default function App() {
               <Route path="/routes/:slug" element={<RoutePage />} />
               <Route path="/trip-builder" element={<BuilderPage />} />
               <Route path="/faq" element={<FaqPage />} />
+              <Route path="/guides" element={<GuidesIndex />} />
+              <Route path="/guides/:slug" element={<GuidePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <PlanTrip />

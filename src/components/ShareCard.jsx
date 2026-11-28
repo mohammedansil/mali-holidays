@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { CONTACT, COAST, HOME, project } from '../data.js';
+import { track } from '../lib/track.js';
 
 const W = 1080, H = 1350;
 
@@ -76,10 +77,12 @@ export default function ShareCard({ open, onClose, people, dest, stops = [] }) {
 
   const blob = () => new Promise((r) => cv.current.toBlob(r, 'image/png'));
   const download = async () => {
+    track('share');
     const b = await blob(); const a = document.createElement('a');
     a.href = URL.createObjectURL(b); a.download = 'mali-holidays-trip.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
   const share = async () => {
+    track('share');
     const b = await blob(); const f = new File([b], 'mali-holidays-trip.png', { type: 'image/png' });
     if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: group || 'Our trip' }); } catch { /* cancelled */ } } else download();
   };

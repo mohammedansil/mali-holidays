@@ -9,6 +9,8 @@ import ShareCard from '../components/ShareCard.jsx';
 import { WhatsApp } from '../components/Icons.jsx';
 import { waLink } from '../components/Chrome.jsx';
 import { MiniMap } from './RoutePage.jsx';
+import { track } from '../lib/track.js';
+import { sfx } from '../lib/sound.js';
 
 export default function BuilderPage() {
   const { t, lang } = useLang();
@@ -23,7 +25,7 @@ export default function BuilderPage() {
   const drive = hours(k);
   const days = stops.length ? Math.max(1, Math.ceil(drive / 7) + Math.floor(stops.length / 2)) : 0;
 
-  const toggle = (id) => setIds((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+  const toggle = (id) => sfx('click') || setIds((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   const move = (i, d) => setIds((s) => { const n = [...s]; const j = i + d; if (j < 0 || j >= n.length) return s; [n[i], n[j]] = [n[j], n[i]]; return n; });
   const names = stops.map((s) => s[lang]);
   const msg = t.builder.msg(names, k, days, ret) + ` — ${people} ${t.matcher.people}.`;
@@ -36,7 +38,7 @@ export default function BuilderPage() {
         title={t.builder.title}
         lede={t.builder.sub}
       />
-      <section className="builder wrap">
+      <section className="builder wrap" data-sound="rain">
         <div className="builder__pick">
           <span className="label">{t.builder.add}</span>
           <ul className="builder__places">
@@ -92,7 +94,7 @@ export default function BuilderPage() {
 
           <div className="builder__actions">
             <Magnetic>
-              <a className={`btn btn--red ${stops.length ? '' : 'is-disabled'}`} aria-disabled={!stops.length} href={stops.length ? waLink(msg) : undefined} target="_blank" rel="noopener">
+              <a className={`btn btn--red ${stops.length ? '' : 'is-disabled'}`} aria-disabled={!stops.length} href={stops.length ? waLink(msg) : undefined} target="_blank" rel="noopener" onClick={() => track('builder')}>
                 <WhatsApp /> {t.builder.send}
               </a>
             </Magnetic>

@@ -6,6 +6,8 @@ import Magnetic from '../components/Magnetic.jsx';
 import { Mail, Phone, WhatsApp } from '../components/Icons.jsx';
 import { usePlan } from '../state.jsx';
 import ShareCard from '../components/ShareCard.jsx';
+import { track } from '../lib/track.js';
+import { sfx } from '../lib/sound.js';
 
 // FormSubmit relays to the owner's inbox. The very first submission sends an activation
 // email to CONTACT.email — the owner must click it once before emails start arriving.
@@ -37,6 +39,7 @@ export default function PlanTrip() {
     e.preventDefault();
     if (f.hp) return; // bot trap
     setStatus('sending');
+    track('email');
     try {
       const r = await fetch(ENDPOINT, {
         method: 'POST',
@@ -44,6 +47,7 @@ export default function PlanTrip() {
         body: JSON.stringify({ _subject: `Trip enquiry — ${people} people, ${payload.type}`, _template: 'table', _captcha: 'false', message: msg, ...payload }),
       });
       setStatus(r.ok ? 'sent' : 'error');
+      if (r.ok) sfx('ding');
     } catch {
       setStatus('error');
     }
@@ -52,7 +56,7 @@ export default function PlanTrip() {
   const w = (v, min = 4) => ({ width: `${Math.max(min, String(v || '').length + 1)}ch` });
 
   return (
-    <section className="plan" id="plan" aria-labelledby="plan-title">
+    <section className="plan" id="plan" aria-labelledby="plan-title" data-sound="road">
       <div className="wrap">
         <span className="label">{t.plan.eyebrow}</span>
         <h2 className="display plan__title" id="plan-title">{t.plan.title}</h2>
@@ -91,7 +95,7 @@ export default function PlanTrip() {
 
         <div className="plan__actions">
           <Magnetic>
-            <a className="btn btn--red plan__wa" href={waLink(msg)} target="_blank" rel="noopener" data-cursor="Send">
+            <a className="btn btn--red plan__wa" href={waLink(msg)} target="_blank" rel="noopener" data-cursor="Send" onClick={() => sfx('ding')}>
               <WhatsApp /> {t.plan.wa}
             </a>
           </Magnetic>

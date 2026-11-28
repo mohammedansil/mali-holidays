@@ -15,7 +15,7 @@ export default function PageHead({ crumbs = [], eyebrow, title, lede, aside, cla
   }, [title]);
   const lines = Array.isArray(title) ? title : [title];
   return (
-    <header className={`phead wrap ${className}`} ref={root}>
+    <header className={`phead wrap ${className}`} ref={root} data-sound="road">
       {crumbs.length > 0 && (
         <nav className="phead__crumbs phead__fade" aria-label="Breadcrumb">
           {crumbs.map((c, i) => (
