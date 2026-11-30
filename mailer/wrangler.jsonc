@@ -1,0 +1,10 @@
+{
+  // Tiny helper Worker: the only thing it can do is email the owner. Not reachable from the internet —
+  // only the Pages site can call it, through a service binding named MAILER.
+  "name": "mali-mailer",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_email": [{ "name": "EMAIL" }]
+}
