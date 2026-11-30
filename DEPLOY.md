@@ -52,8 +52,14 @@ Then make `www` forward to the main address: **Rules → Redirect Rules → Crea
 3. Add a DNS record: `A` · name `@` · `192.0.2.1` · **Proxied** (orange cloud). Same for `www`.
 4. **Rules → Redirect Rules**: hostname contains `maliholidays.in` → 301 to `https://maliholidays.com${path}`.
 
-## 6 · Switch on the email form 👤 You
-Send one test enquiry with **"Email it to us"** on the live site. FormSubmit emails **mohadanxil@gmail.com** an activation link — click it once. After that, enquiries arrive in that inbox. (Check spam the first time.)
+## 6 · Enquiry email (replaced FormSubmit on 2026-11-30)
+Enquiries from "Email it to us" go to `/api/enquiry` (functions/api/enquiry.js), which calls the helper Worker `mali-mailer`
+(folder `mailer/`, deployed from GitHub, root dir `mailer`) to send through **Cloudflare Email Sending** from
+`enquiries@maliholidays.com` to the owner's Gmail. The recipient must stay a *verified destination address*
+(Cloudflare → Email Service → Email Routing → Destination addresses) while the account is on the free plan.
+- The Pages project needs two bindings: `STATS` (KV `mali-stats`) and `MAILER` (service binding → `mali-mailer`). Bindings apply to **production only** — branch previews can't send email.
+- Every enquiry is also saved for 30 days in KV `mali-stats` under keys starting `enq:` (so none is lost if email fails).
+- If email stops arriving: check the mali-mailer Worker logs; WhatsApp/Call are unaffected. The form shows visitors an honest error with a WhatsApp fallback.
 
 ## 7 · Tell Google 👤 You
 1. **Google Search Console** (search.google.com/search-console) → add `maliholidays.com` (Domain property; verify via Cloudflare DNS — it offers to do it automatically).
