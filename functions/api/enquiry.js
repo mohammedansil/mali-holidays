@@ -1,12 +1,9 @@
 // Cloudflare Pages Function: POST /api/enquiry
-// Receives the trip-planner form, emails it to the owner via Cloudflare Email Sending (binding EMAIL — no API key),
-// and keeps a 30-day copy in KV (binding STATS) so an enquiry is never lost even if email fails.
+// Receives the trip-planner form and emails it to the owner. Pages can't use Email Sending directly, so it calls the
+// helper Worker `mali-mailer` (see /mailer) through a service binding, and keeps a 30-day copy in KV so an enquiry is
+// never lost even if email fails.
 //
-// Bindings (Pages → Settings → Bindings):  EMAIL (Email Sending)  ·  STATS (KV mali-stats)
-// Optional variables: NOTIFY_EMAIL (default below), FROM_EMAIL (default enquiries@maliholidays.com)
-
-const NOTIFY_DEFAULT = 'mohadanxil@gmail.com';
-const FROM_DEFAULT = 'enquiries@maliholidays.com';
+// Bindings (Pages → Settings → Bindings):  MAILER (Service binding → mali-mailer)  ·  STATS (KV mali-stats)
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 const clean = (v, n = 120) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
@@ -52,8 +49,9 @@ export async function onRequestPost({ request, env }) {
   const html = `<div style="font-family:system-ui,sans-serif;max-width:520px"><h2 style="margin:0 0 12px">New trip enquiry</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:6px 10px;border-bottom:1px solid #eee;color:#777">${k}</td><td style="padding:6px 10px;border-bottom:1px solid #eee"><b>${esc(v)}</b></td></tr>`).join('')}</table><p style="margin-top:16px"><a href="https://wa.me/${wa}" style="background:#25d366;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600">Reply on WhatsApp</a> &nbsp; <a href="tel:${esc(d.phone)}">Call ${esc(d.phone)}</a></p><p style="color:#999;font-size:12px">Sent from maliholidays.com</p></div>`;
 
   try {
-    if (!env.EMAIL) throw new Error('EMAIL binding missing');
-    await env.EMAIL.send({ to: env.NOTIFY_EMAIL || NOTIFY_DEFAULT, from: env.FROM_EMAIL || FROM_DEFAULT, subject, text, html });
+    if (!env.MAILER) throw new Error('MAILER service binding missing');
+    const r = await env.MAILER.fetch('https://mailer/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject, text, html }) });
+    if (!r.ok) throw new Error(`mailer ${r.status}`);
     return json({ ok: true });
   } catch (e) {
     // Saved in KV, but the owner was not emailed — tell the visitor honestly so they use WhatsApp/call.
