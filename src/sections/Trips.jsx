@@ -5,10 +5,10 @@ import { usePlan } from '../state.jsx';
 import { TRIP_PAGES } from '../data2.js';
 
 const IMG = {
-  wedding: '/img/night-lights.jpg',
-  pilgrim: '/img/temple-traditional.jpg',
-  school: '/img/green-valley.jpg',
-  corporate: '/img/fleet-red-soil.jpg',
+  wedding: '/img/night-lights.webp',
+  pilgrim: '/img/temple-traditional.webp',
+  school: '/img/green-valley.webp',
+  corporate: '/img/fleet-red-soil.webp',
 };
 
 // Expanding panels — hover/focus/tap one to open it.

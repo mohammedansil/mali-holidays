@@ -9,10 +9,10 @@ import Trips from '../sections/Trips.jsx';
 import Gallery from '../sections/Gallery.jsx';
 import Trust from '../sections/Trust.jsx';
 
-export default function Home({ ready }) {
+export default function Home() {
   return (
     <>
-      <Hero ready={ready} />
+      <Hero />
       <Manifesto />
       <Matcher />
       <Fleet />

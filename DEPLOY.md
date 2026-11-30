@@ -82,6 +82,16 @@ To check locally first: `npm install`, then `npm run build && npm run preview` �
 
 ## Tap counter + analytics (set up 2026-11-30)
 - **Visitors:** Cloudflare → Analytics & logs → Web analytics → maliholidays.com (automatic, no cookies).
-- **Button taps** (WhatsApp, Call, email, trip builder, share card, sound): Cloudflare → Storage & databases → Workers KV → `mali-stats`.
-  Keys look like `2026-11-30:whatsapp` (all pages) and `2026-11-30:whatsapp:/routes/velankanni/` (per page).
-- The Pages project has a KV binding named `STATS` → `mali-stats` (Settings → Bindings).
+- **Historical tap counts** stay in Workers KV → `mali-stats`. Keep the `STATS` binding for enquiries.
+- **New tap counts** use D1. Each accepted tap increments one row keyed by UTC day, action and page. Sum the page counts for the daily total.
+
+Before deploying the new counter:
+
+1. Create the `mali-taps` D1 database with `npx wrangler d1 create mali-taps`. Apply the schema with `npx wrangler d1 execute mali-taps --remote --file=db/tap-counts.sql`.
+2. Add the `TAP_DB` D1 binding to the production Pages project and select `mali-taps`.
+3. In the `maliholidays.com` zone, add a WAF rate-limiting rule matching URI Path equal to `/api/tap` or `/api/tap/`. Count by IP and block for 10 seconds after 30 requests in 10 seconds. The production function accepts taps on `https://maliholidays.com`. For a preview test, set `TAP_ORIGIN` to the exact preview origin and use a separate D1 database.
+4. After deployment, confirm a real tap produces a 204 response and increments the corresponding row. To see daily totals, run `SELECT day, action, SUM(count) AS taps FROM tap_counts GROUP BY day, action ORDER BY day DESC, action;` in the D1 console.
+
+## Offline app
+
+The production build generates `sw.js`. After the first online visit finishes caching, the installed app can open and navigate offline. Photos load from cache after they have been viewed on a visit controlled by the service worker. Weather, maps, WhatsApp and enquiry emails require a connection.

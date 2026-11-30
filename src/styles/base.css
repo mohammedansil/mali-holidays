@@ -17,21 +17,27 @@ body {
 }
 :lang(ml) body, html[lang='ml'] body { font-family: var(--f-ml-body); letter-spacing: 0; }
 
-/* paper grain — tiny inline SVG noise */
+/* paper grain — static texture */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: 100; pointer-events: none;
   opacity: 0.06; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: url(../assets/paper-grain.png);
 }
 
 img, svg { display: block; max-width: 100%; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
-::selection { background: var(--red); color: var(--paper); }
+::selection { background: var(--red); color: var(--on-accent); }
 
 :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+
+.skip-link {
+  position: fixed; top: var(--s-sm); left: var(--gutter); z-index: 110;
+  padding: var(--s-xs) var(--s-sm); background: var(--cream); color: var(--ink);
+}
+.skip-link:not(:focus) { transform: translateY(calc(-100% - var(--s-md))); }
 
 .display {
   font-family: var(--f-display);
@@ -63,7 +69,7 @@ html[lang='ml'] .label { letter-spacing: 0.02em; font-size: 0.85rem; text-transf
 
 /* buttons */
 .btn {
-  --bg: var(--ink); --fg: var(--paper);
+  --bg: var(--ink); --fg: var(--on-dark);
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 0.75em;
   padding: 1.05em 1.6em; border-radius: var(--radius-pill);
@@ -77,10 +83,10 @@ html[lang='ml'] .label { letter-spacing: 0.02em; font-size: 0.85rem; text-transf
   transform: translateY(101%); transition: transform var(--d-md) var(--ease-out);
 }
 @media (hover: hover) { .btn:hover::after { transform: translateY(0); } }
-.btn--red { --bg: var(--red); }
+.btn--red { --bg: var(--red); --fg: var(--on-accent); }
 .btn--red::after { background: var(--ink); }
 .btn--ghost { --bg: transparent; --fg: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); }
-@media (hover: hover) { .btn--ghost:hover { color: var(--paper); } }
+@media (hover: hover) { .btn--ghost:hover { color: var(--on-accent); } }
 .btn svg { width: 1.1em; height: 1.1em; flex: none; }
 
 @media (prefers-reduced-motion: reduce) {

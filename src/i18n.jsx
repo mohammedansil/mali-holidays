@@ -5,14 +5,12 @@ import { T2 } from './i18n2.js';
 const T = {
   en: {
     nav: { fleet: 'Fleet', routes: 'Routes', trust: 'Why us', plan: 'Plan your trip' },
-    loader: 'Irinjalakuda · since',
     hero: {
       eyebrow: 'Contract carriage · Irinjalakuda',
       l1: 'Your people.',
       l2: 'Our road.',
       sub: 'AC buses, Tempo Travellers and cars for weddings, parishes, schools and offices — anywhere in South India, since 2012.',
       cta: 'Plan your trip',
-      scroll: 'Scroll to start the journey',
       stats: ['Google rating', 'AC vehicles', 'Open, every day'],
     },
     manifesto:
@@ -109,14 +107,12 @@ const T = {
   },
   ml: {
     nav: { fleet: 'വാഹനങ്ങൾ', routes: 'യാത്രകൾ', trust: 'എന്തുകൊണ്ട് ഞങ്ങൾ', plan: 'യാത്ര പ്ലാൻ ചെയ്യാം' },
-    loader: 'ഇരിങ്ങാലക്കുട · മുതൽ',
     hero: {
       eyebrow: 'കോൺട്രാക്ട് കാര്യേജ് · ഇരിങ്ങാലക്കുട',
       l1: 'നിങ്ങളുടെ ആളുകൾ.',
       l2: 'ഞങ്ങളുടെ വഴി.',
       sub: 'കല്യാണം, പള്ളി, സ്കൂൾ, ഓഫീസ് യാത്രകൾക്ക് എസി ബസുകൾ, ടെമ്പോ ട്രാവലറുകൾ, കാറുകൾ — 2012 മുതൽ ദക്ഷിണേന്ത്യ മുഴുവൻ.',
       cta: 'യാത്ര പ്ലാൻ ചെയ്യാം',
-      scroll: 'യാത്ര തുടങ്ങാൻ താഴേക്ക് നീക്കൂ',
       stats: ['ഗൂഗിൾ റേറ്റിംഗ്', 'എസി വാഹനങ്ങൾ', 'എല്ലാ ദിവസവും തുറന്ന്'],
     },
     manifesto:

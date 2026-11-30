@@ -121,7 +121,7 @@ export default function Footer() {
   return (
     <footer className={`foot ${night ? 'is-night' : ''}`} ref={root} data-sound="night">
       <div className="scene" ref={scene} style={{ '--sky-top': top, '--sky-bottom': bottom }}>
-        <svg className="scene__svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" role="img" aria-label={t.scene.home}>
+        <svg className="scene__svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMax slice" role="group" aria-label={t.scene.home}>
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--sky-top)" /><stop offset="1" stopColor="var(--sky-bottom)" /></linearGradient>
             <radialGradient id="glow"><stop offset="0" stopColor="#ffe9a8" stopOpacity="0.9" /><stop offset="1" stopColor="#ffe9a8" stopOpacity="0" /></radialGradient>
@@ -135,7 +135,11 @@ export default function Footer() {
           {/* moon → language switch */}
           <g data-depth="0.15">
             <g className="scene__hot scene__moon" tabIndex={0} role="button" aria-label={t.scene.moon}
-              onClick={() => setLang(lang === 'en' ? 'ml' : 'en')} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setLang(lang === 'en' ? 'ml' : 'en')}
+              onClick={() => setLang(lang === 'en' ? 'ml' : 'en')} onKeyDown={(e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                setLang(lang === 'en' ? 'ml' : 'en');
+              }}
               {...hot(t.scene.moon)} data-cursor={lang === 'en' ? 'മല' : 'EN'}>
               <circle cx="1280" cy="120" r="90" fill="url(#glow)" opacity="0.5" />
               <circle cx="1280" cy="120" r="44" fill="#f6ecd2" />
@@ -159,19 +163,17 @@ export default function Footer() {
               <path d="M-60 -60 L0 -120 L60 -60 Z" fill="#45231f" />
               <rect x="-118" y="0" width="236" height="96" fill="#2b2238" />
               {/* office window → call */}
-              <g className={`scene__hot scene__window ${lit ? 'is-lit' : ''}`} tabIndex={0} role="link" aria-label={`${t.scene.window} ${CONTACT.phonesDisplay[0]}`}
-                onClick={() => { location.href = `tel:${CONTACT.phones[0]}`; }} onKeyDown={(e) => e.key === 'Enter' && (location.href = `tel:${CONTACT.phones[0]}`)}
+              <a className={`scene__hot scene__window ${lit ? 'is-lit' : ''}`} href={`tel:${CONTACT.phones[0]}`} aria-label={`${t.scene.window} ${CONTACT.phonesDisplay[0]}`}
                 {...hot(`${t.scene.window} · ${CONTACT.phonesDisplay[0]}`)} data-cursor={t.scene.window}>
                 <rect x="-90" y="22" width="56" height="44" rx="2" />
                 <path d="M-62 22 V66 M-90 44 H-34" stroke="#2b2238" strokeWidth="3" />
-              </g>
+              </a>
               {/* door → map */}
-              <g className="scene__hot scene__door" tabIndex={0} role="link" aria-label={t.scene.temple}
-                onClick={() => open(CONTACT.google, '_blank', 'noopener')} onKeyDown={(e) => e.key === 'Enter' && open(CONTACT.google, '_blank', 'noopener')}
+              <a className="scene__hot scene__door" href={CONTACT.google} target="_blank" rel="noopener" aria-label={t.scene.temple}
                 {...hot(`${t.scene.temple} · Irinjalakuda`)} data-cursor="Map">
                 <rect x="14" y="20" width="46" height="76" rx="2" />
                 <circle cx="52" cy="60" r="2.5" fill="#2b2238" />
-              </g>
+              </a>
               <rect x="-104" y="-6" width="80" height="12" fill="#9b1e23" />
               <text x="-64" y="3" fill="#f6ecd2" fontSize="9" fontWeight="700" textAnchor="middle" fontFamily="Manrope Variable, sans-serif">MALI HOLIDAYS</text>
             </g>
@@ -191,9 +193,9 @@ export default function Footer() {
         <canvas className="scene__flies" ref={flies} aria-hidden="true" />
 
         {/* the vehicle arrives home */}
-        <button className="scene__bus scene__hot" onClick={() => plan({})} {...hot(t.scene.bus)} data-cursor={t.nav.plan} aria-label={t.scene.bus}>
+        <button className="scene__bus scene__hot" onClick={() => plan({})} {...hot(t.scene.bus)} data-cursor={t.nav.plan} aria-label={`Mali · ${t.scene.bus}`}>
           <span className="scene__beam" />
-          <Vehicle kind="traveller" />
+          <span aria-hidden="true"><Vehicle kind="traveller" /></span>
         </button>
 
         <p className="scene__home display">{t.scene.home}</p>

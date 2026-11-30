@@ -1,10 +1,12 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLang } from '../i18n.jsx';
 import { FLEET } from '../data.js';
 import Vehicle from '../components/Vehicle.jsx';
 import { Link } from 'react-router-dom';
-import { gsap, ScrollTrigger, coarse, reduced } from '../lib/motion.js';
+import { gsap, ScrollTrigger } from '../lib/motion.js';
 import { vehicleSlug } from '../data2.js';
+
+const usePinEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // Desktop: vertical scroll drives a pinned horizontal track. Touch: native swipe with snap.
 export default function Fleet() {
@@ -12,24 +14,37 @@ export default function Fleet() {
   const root = useRef(null);
   const track = useRef(null);
 
-  useEffect(() => {
-    if (reduced() || coarse() || innerWidth < 900) return;
-    const ctx = gsap.context(() => {
-      const dist = () => track.current.scrollWidth - innerWidth;
-      const tween = gsap.to(track.current, {
+  // ScrollTrigger must remove its pin spacer before React removes the section.
+  usePinEffect(() => {
+    const section = root.current;
+    const rail = track.current;
+    const media = gsap.matchMedia();
+    media.add('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+      const dist = () => rail.scrollWidth - section.clientWidth;
+      const tween = gsap.to(rail, {
         x: () => -dist(), ease: 'none',
         scrollTrigger: { trigger: root.current, pin: true, scrub: 1, start: 'top top', end: () => `+=${dist()}`, invalidateOnRefresh: true },
       });
-      gsap.utils.toArray('.fcard').forEach((card) => {
+      rail.querySelectorAll('.fcard').forEach((card) => {
         gsap.from(card.querySelector('.vehicle'), {
           xPercent: -40, opacity: 0, ease: 'none',
           scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 95%', end: 'left 55%', scrub: true },
         });
       });
-    }, root);
-    const r = () => ScrollTrigger.refresh();
-    document.fonts?.ready.then(r);
-    return () => ctx.revert();
+      const revealFocusedCard = ({ target }) => {
+        if (!target.matches('.fcard:focus-visible')) return;
+        const { left, right } = target.getBoundingClientRect();
+        if (left >= 0 && right <= section.clientWidth) return;
+        const trigger = tween.scrollTrigger;
+        const centered = target.offsetLeft - (section.clientWidth - target.offsetWidth) / 2;
+        trigger.scroll(trigger.start + gsap.utils.clamp(0, dist(), centered));
+        ScrollTrigger.update();
+        trigger.getTween()?.progress(1);
+      };
+      rail.addEventListener('focusin', revealFocusedCard);
+      return () => rail.removeEventListener('focusin', revealFocusedCard);
+    }, section);
+    return () => media.revert();
   }, [lang]);
 
   return (
@@ -47,11 +62,10 @@ export default function Fleet() {
             data-cursor={t.fleet.seats}
             to={`/fleet/${vehicleSlug(v)}`}
             viewTransition
-            aria-label={`${v.seats} ${t.fleet.seats} ${v.name[lang]}`}
           >
-            <span className="fcard__idx">{String(i + 1).padStart(2, '0')} / {FLEET.length}</span>
-            <span className="fcard__num display">{v.seats}</span>
-            <span className="fcard__art"><Vehicle kind={v.kind} /></span>
+            <span className="fcard__idx" aria-hidden="true">{String(i + 1).padStart(2, '0')} / {FLEET.length}</span>
+            <span className="fcard__num display" aria-hidden="true">{v.seats}</span>
+            <span className="fcard__art" aria-hidden="true"><Vehicle kind={v.kind} /></span>
             <span className="fcard__meta">
               <strong>{v.name[lang]}</strong>
               <span>{v.seats} {t.fleet.seats} · {t.fleet.ac}</span>

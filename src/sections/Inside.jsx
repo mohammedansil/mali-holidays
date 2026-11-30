@@ -64,9 +64,9 @@ export default function Inside({ fixed }) {
         <h2 className="display" id="inside-title">{t.inside.title}</h2>
         <p className="inside__sub">{t.inside.sub}</p>
 
-        {!fixed && <div className="inside__tabs" role="tablist" aria-label={t.fleet.eyebrow}>
+        {!fixed && <div className="inside__tabs" role="group" aria-label={t.fleet.eyebrow}>
           {FLEET.map((f) => (
-            <button key={f.seats} role="tab" aria-selected={f.seats === v.seats} onClick={() => plan.setSeats(f.seats)}>
+            <button key={f.seats} aria-pressed={f.seats === v.seats} onClick={() => plan.setSeats(f.seats)}>
               {f.seats}
             </button>
           ))}
@@ -77,7 +77,7 @@ export default function Inside({ fixed }) {
         </ul>
 
         <figure className="inside__photo">
-          <img src="/img/interior-cabin.jpg" alt={t.inside.photo} loading="lazy" width="1000" height="1250" />
+          <img src="/img/interior-cabin.webp" alt={t.inside.photo} loading="lazy" width="1000" height="1246" />
           <figcaption>{t.inside.photo}</figcaption>
         </figure>
       </div>

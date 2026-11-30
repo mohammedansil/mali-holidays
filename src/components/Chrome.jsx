@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Logo from './Logo.jsx';
 import Magnetic from './Magnetic.jsx';
@@ -6,37 +6,11 @@ import { Phone, WhatsApp } from './Icons.jsx';
 import { useLang } from '../i18n.jsx';
 import { useTime } from '../state.jsx';
 import { CONTACT } from '../data.js';
-import { gsap, reduced, scrollToId } from '../lib/motion.js';
+import { scrollToId } from '../lib/motion.js';
 import { onSound, setSound, soundOn } from '../lib/sound.js';
 import { track } from '../lib/track.js';
 
 export const waLink = (text) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
-
-export function Loader({ onDone }) {
-  const root = useRef(null);
-  const num = useRef(null);
-  const { t } = useLang();
-  useEffect(() => {
-    let seen = false;
-    try { seen = sessionStorage.getItem('mali-intro') === '1'; } catch { /* ignore */ }
-    if (seen || reduced() || location.pathname !== '/') { onDone(); return; }
-    const o = { v: 0 };
-    const tl = gsap.timeline({
-      onComplete: () => { try { sessionStorage.setItem('mali-intro', '1'); } catch { /* ignore */ } onDone(); },
-    });
-    tl.from('.loader .logo-mark', { scale: 0.6, rotate: -8, opacity: 0, transformOrigin: '50% 50%', duration: 0.9 })
-      .from('.loader .logo-ring', { opacity: 0, scale: 1.15, transformOrigin: '50% 50%', duration: 0.9 }, '<0.1')
-      .to(o, { v: CONTACT.since, duration: 1.1, ease: 'power3.inOut', onUpdate: () => { if (num.current) num.current.textContent = Math.round(o.v); } }, '<')
-      .to(root.current, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '+=0.15');
-    return () => tl.kill();
-  }, []);
-  return (
-    <div className="loader" ref={root} aria-hidden="true">
-      <Logo size={120} />
-      <p className="loader__line">{t.loader} <span ref={num}>0</span></p>
-    </div>
-  );
-}
 
 function SoundBtn({ label }) {
   const [on, setOn] = useState(false);

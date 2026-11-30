@@ -76,19 +76,19 @@ export default function ShareCard({ open, onClose, people, dest, stops = [] }) {
   useEffect(() => { setCanShare(typeof navigator !== 'undefined' && !!navigator.canShare); }, []);
 
   const blob = () => new Promise((r) => cv.current.toBlob(r, 'image/png'));
-  const download = async () => {
-    track('share');
-    const b = await blob(); const a = document.createElement('a');
+  const save = (b) => {
+    const a = document.createElement('a');
     a.href = URL.createObjectURL(b); a.download = 'mali-holidays-trip.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
+  const download = async () => { track('share'); save(await blob()); };
   const share = async () => {
     track('share');
     const b = await blob(); const f = new File([b], 'mali-holidays-trip.png', { type: 'image/png' });
-    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: group || 'Our trip' }); } catch { /* cancelled */ } } else download();
+    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: group || 'Our trip' }); } catch { /* cancelled */ } } else save(b);
   };
 
   return (
-    <dialog ref={dlg} className="sharecard" onClose={onClose} onClick={(e) => { if (e.target === dlg.current) onClose(); }}>
+    <dialog ref={dlg} className="sharecard" aria-label={t.share.title} onClose={onClose} onClick={(e) => { if (e.target === dlg.current) onClose(); }}>
       <div className="sharecard__inner">
         <header><h2 className="display">{t.share.title}</h2><button className="sharecard__x" onClick={onClose} aria-label="Close">✕</button></header>
         <div className="sharecard__body">

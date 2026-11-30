@@ -8,26 +8,12 @@ import Magnetic from '../components/Magnetic.jsx';
 import { Arrow, Star } from '../components/Icons.jsx';
 import { gsap, reduced, scrollToId } from '../lib/motion.js';
 
-export default function Hero({ ready }) {
+export default function Hero() {
   const { t, lang } = useLang();
   const root = useRef(null);
   const { plan } = usePlan();
   const [season, setSeason] = useState(null);
   useEffect(() => { setSeason(featuredSeason(keralaMonth())); }, []);
-
-  // Intro once the loader lifts
-  useEffect(() => {
-    if (!ready) return;
-    const ctx = gsap.context(() => {
-      if (reduced()) return;
-      gsap.timeline()
-        .from('.hero .line-inner', { yPercent: 110, rotate: 2, duration: 1.2, stagger: 0.12 })
-        .from('.hero__meta > *, .hero__side > *', { y: 24, opacity: 0, stagger: 0.07, duration: 0.8 }, '-=0.8')
-        .from('.hero__road', { scaleX: 0, transformOrigin: 'left', duration: 1.2, ease: 'power4.inOut' }, '-=1')
-        .from('.hero__bus', { xPercent: -160, duration: 1.6, ease: 'power3.out' }, '-=0.9');
-    }, root);
-    return () => ctx.revert();
-  }, [ready, lang]);
 
   // Scroll: the sun rises, the vehicle drives off, the type drifts
   useEffect(() => {
@@ -38,7 +24,6 @@ export default function Hero({ ready }) {
       gsap.to('.hero__bus', { x: () => innerWidth * 0.9, scrollTrigger: st, ease: 'none' });
       gsap.to('.hero__l1', { xPercent: -6, scrollTrigger: st, ease: 'none' });
       gsap.to('.hero__l2', { xPercent: 5, scrollTrigger: st, ease: 'none' });
-      gsap.to('.hero__marquee-track', { xPercent: -50, ease: 'none', duration: 40, repeat: -1 });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -57,14 +42,14 @@ export default function Hero({ ready }) {
         </ul>
       </div>
 
-      {season && (
-        <div className="wrap hero__season-wrap">
+      <div className="wrap hero__season-wrap">
+        {season && (
           <button className="hero__season" onClick={() => plan({ type: season.type, to: season.to })} data-cursor="Plan">
             <span className="hero__season-dot" aria-hidden="true" />
             {season.msg[lang]} <span aria-hidden="true">→</span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       <h1 className="hero__title display wrap">
         <span className="line-mask hero__l1"><span className="line-inner">{t.hero.l1}</span></span>
@@ -87,10 +72,9 @@ export default function Hero({ ready }) {
 
       <div className="hero__marquee" aria-hidden="true">
         <div className="hero__marquee-track display">
-          {[...names, ...names].map((n, i) => (<span key={i}>{n}<i>✦</i></span>))}
+          {names.map((n, i) => (<span key={i}>{n}<i>✦</i></span>))}
         </div>
       </div>
-      <p className="hero__scroll">{t.hero.scroll}</p>
     </section>
   );
 }

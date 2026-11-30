@@ -74,9 +74,9 @@ export default function PlanTrip() {
         <p className="plan__sentence display">
           {t.plan.s1}{' '}
           <span className="pill pill--num">
-            <button type="button" aria-label="−" onClick={() => setPeople(Math.max(1, people - 1))}>−</button>
+            <button type="button" aria-label={lang === 'ml' ? 'ആളുകളുടെ എണ്ണം കുറയ്ക്കുക' : 'Fewer people'} onClick={() => setPeople(Math.max(1, people - 1))}>−</button>
             <input type="number" min="1" max={MAX} value={people} onChange={(e) => setPeople(Math.min(MAX, Math.max(1, +e.target.value || 1)))} aria-label="People" style={w(people, 2)} />
-            <button type="button" aria-label="+" onClick={() => setPeople(Math.min(MAX, people + 1))}>+</button>
+            <button type="button" aria-label={lang === 'ml' ? 'ആളുകളുടെ എണ്ണം കൂട്ടുക' : 'More people'} onClick={() => setPeople(Math.min(MAX, people + 1))}>+</button>
           </span>{' '}
           {t.plan.s2}{' '}
           <span className="pill">
@@ -97,7 +97,7 @@ export default function PlanTrip() {
 
         <div className="plan__who">
           <label><span>{t.plan.name}</span><input value={f.name} onChange={set('name')} autoComplete="name" /></label>
-          <label><span>{t.plan.phone}</span><input value={f.phone} onChange={set('phone')} type="tel" inputMode="tel" autoComplete="tel" minLength={7} required /></label>
+          <label><span>{t.plan.phone}</span><input value={f.phone} onChange={set('phone')} type="tel" inputMode="tel" autoComplete="tel" minLength={7} required aria-invalid={status === 'phone' || undefined} aria-describedby={status === 'phone' ? 'plan-status' : undefined} /></label>
           <input className="sr-only" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set('hp')} aria-hidden="true" />
         </div>
 
@@ -113,7 +113,7 @@ export default function PlanTrip() {
           <a className="btn btn--ghost" href={`tel:${CONTACT.phones[0]}`}><Phone /> {t.plan.call}</a>
           <button type="button" className="chip" onClick={() => setCard(true)}>{t.builder.share}</button>
         </div>
-        <p className="plan__status" role="status">
+        <p className="plan__status" id="plan-status" role="status">
           {status === 'sent' && t.plan.sent}
           {status === 'phone' && t.plan.needPhone}
           {status === 'rate' && t.plan.rate}

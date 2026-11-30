@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { LangProvider } from './i18n.jsx';
+import { LangProvider, useLang } from './i18n.jsx';
 import { PlanProvider, TimeProvider } from './state.jsx';
-import { Loader, MobileBar, Nav } from './components/Chrome.jsx';
+import { MobileBar, Nav } from './components/Chrome.jsx';
 import Cursor from './components/Cursor.jsx';
 import PlanTrip from './sections/PlanTrip.jsx';
 import Footer from './sections/Footer.jsx';
@@ -39,23 +39,26 @@ function Meta() {
   return null;
 }
 
+function SkipLink() {
+  const { lang } = useLang();
+  return <a className="skip-link" href="#main-content">{lang === 'ml' ? 'പ്രധാന ഉള്ളടക്കത്തിലേക്ക്' : 'Skip to main content'}</a>;
+}
+
 export default function App() {
-  const [ready, setReady] = useState(false);
   useEffect(() => { startSmoothScroll(); return autoTrack(); }, []);
-  useEffect(() => { if (ready) ScrollTrigger.refresh(); }, [ready]);
 
   return (
     <LangProvider>
       <TimeProvider>
         <PlanProvider>
-          {!ready && <Loader onDone={() => setReady(true)} />}
+          <SkipLink />
           <ScrollManager />
           <Meta />
           <Cursor />
           <Nav />
-          <main>
+          <main id="main-content" tabIndex={-1}>
             <Routes>
-              <Route path="/" element={<Home ready={ready} />} />
+              <Route path="/" element={<Home />} />
               <Route path="/fleet" element={<FleetPage />} />
               <Route path="/fleet/:slug" element={<VehiclePage />} />
               <Route path="/trips/:slug" element={<TripPage />} />

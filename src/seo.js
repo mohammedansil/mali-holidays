@@ -21,7 +21,7 @@ export function metaFor(path) {
 }
 
 function metaBase(path) {
-  const base = { title: `${BRAND} — Contract carriage from Irinjalakuda`, description: `AC buses, Tempo Travellers and cars for weddings, pilgrimages, schools and corporate trips across South India. Irinjalakuda, since ${CONTACT.since}. Open 24 hours.`, image: '/img/hill-road.jpg' };
+  const base = { title: `${BRAND} — Contract carriage from Irinjalakuda`, description: `AC buses, Tempo Travellers and cars for weddings, pilgrimages, schools and corporate trips across South India. Irinjalakuda, since ${CONTACT.since}. Open 24 hours.`, image: '/img/hill-road.webp' };
   const seg = path.split('/').filter(Boolean);
   if (seg[0] === 'fleet' && seg[1]) {
     const v = vehicleBySlug(seg[1]);

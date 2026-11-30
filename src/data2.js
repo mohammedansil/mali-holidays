@@ -14,22 +14,22 @@ export const routeBySlug = (s) => ROUTES.find((r) => routeSlug(r) === s);
 
 // Trip types → URL slugs, photos, related route categories and seasons
 export const TRIP_PAGES = [
-  { id: 'wedding', slug: 'weddings-and-family', img: '/img/night-lights.jpg', cats: [], seasons: ['weddings', 'summer', 'holidays'] },
-  { id: 'pilgrim', slug: 'pilgrimage-and-parish', img: '/img/temple-traditional.jpg', cats: ['pilgrim'], seasons: ['sabarimala', 'nalambalam', 'velankanni'] },
-  { id: 'school', slug: 'schools-and-colleges', img: '/img/green-valley.jpg', cats: ['hills', 'long'], seasons: ['schools'] },
-  { id: 'corporate', slug: 'corporate-and-staff', img: '/img/fleet-red-soil.jpg', cats: ['hills', 'coast'], seasons: [] },
+  { id: 'wedding', slug: 'weddings-and-family', img: '/img/night-lights.webp', cats: [], seasons: ['weddings', 'summer', 'holidays'] },
+  { id: 'pilgrim', slug: 'pilgrimage-and-parish', img: '/img/temple-traditional.webp', cats: ['pilgrim'], seasons: ['sabarimala', 'nalambalam', 'velankanni'] },
+  { id: 'school', slug: 'schools-and-colleges', img: '/img/green-valley.webp', cats: ['hills', 'long'], seasons: ['schools'] },
+  { id: 'corporate', slug: 'corporate-and-staff', img: '/img/fleet-red-soil.webp', cats: ['hills', 'coast'], seasons: [] },
 ];
 export const tripBySlug = (s) => TRIP_PAGES.find((t) => t.slug === s);
 
 // Busy seasons — months are 0-based. Confirmed by owner on 2026-11-28.
 export const SEASONS = [
-  { id: 'sabarimala', msg: { en: 'Sabarimala season is on — book your vehicle early', ml: 'ശബരിമല സീസൺ തുടങ്ങി — വാഹനം നേരത്തെ ബുക്ക് ചെയ്യൂ' }, months: [10, 11, 0], type: 'pilgrim', to: 'Sabarimala', en: 'Sabarimala season', ml: 'ശബരിമല സീസൺ' },
-  { id: 'nalambalam', msg: { en: 'Nalambalam month — plan your four-temple darshan', ml: 'നാലമ്പല ദർശന മാസം — യാത്ര ഇപ്പോൾ പ്ലാൻ ചെയ്യൂ' }, months: [6, 7], type: 'pilgrim', to: 'Nalambalam', en: 'Nalambalam (Karkidakam)', ml: 'നാലമ്പല ദർശനം (കർക്കിടകം)' },
-  { id: 'velankanni', msg: { en: 'Velankanni feast season — book before the rush', ml: 'വേളാങ്കണ്ണി പെരുന്നാൾ — തിരക്കിന് മുൻപ് ബുക്ക് ചെയ്യൂ' }, months: [7, 8], type: 'pilgrim', to: 'Velankanni', en: 'Velankanni feast', ml: 'വേളാങ്കണ്ണി പെരുന്നാൾ' },
-  { id: 'schools', msg: { en: 'School & college tour season — plan your study tour', ml: 'സ്കൂൾ & കോളേജ് ടൂർ സീസൺ — പഠനയാത്ര പ്ലാൻ ചെയ്യൂ' }, months: [10, 11, 0, 1], type: 'school', to: '', en: 'School & college tours', ml: 'സ്കൂൾ & കോളേജ് ടൂറുകൾ' },
-  { id: 'weddings', msg: { en: 'Wedding season — get the whole family there together', ml: 'കല്യാണ സീസൺ — കുടുംബം മുഴുവൻ ഒരുമിച്ച് എത്താം' }, months: [7, 8, 0, 1, 2, 3, 4], type: 'wedding', to: '', en: 'Wedding season', ml: 'കല്യാണ സീസൺ' },
-  { id: 'summer', msg: { en: 'Summer holidays — time for the family trip', ml: 'വേനലവധി — കുടുംബയാത്രയ്ക്ക് സമയമായി' }, months: [3, 4], type: 'family', to: '', en: 'Summer vacation trips', ml: 'വേനലവധി യാത്രകൾ' },
-  { id: 'holidays', msg: { en: 'Onam & Christmas holidays — book your family tour', ml: 'ഓണം & ക്രിസ്മസ് അവധി — കുടുംബയാത്ര ബുക്ക് ചെയ്യൂ' }, months: [7, 8, 11], type: 'family', to: '', en: 'Onam & Christmas holidays', ml: 'ഓണം & ക്രിസ്മസ് അവധി' },
+  { id: 'sabarimala', msg: { en: 'Sabarimala season — book early', ml: 'ശബരിമല യാത്ര ബുക്ക് ചെയ്യൂ' }, months: [10, 11, 0], type: 'pilgrim', to: 'Sabarimala', en: 'Sabarimala season', ml: 'ശബരിമല സീസൺ' },
+  { id: 'nalambalam', msg: { en: 'Plan your Nalambalam trip', ml: 'നാലമ്പല യാത്ര പ്ലാൻ ചെയ്യൂ' }, months: [6, 7], type: 'pilgrim', to: 'Nalambalam', en: 'Nalambalam (Karkidakam)', ml: 'നാലമ്പല ദർശനം (കർക്കിടകം)' },
+  { id: 'velankanni', msg: { en: 'Velankanni feast — book early', ml: 'വേളാങ്കണ്ണി യാത്ര ബുക്ക് ചെയ്യൂ' }, months: [7, 8], type: 'pilgrim', to: 'Velankanni', en: 'Velankanni feast', ml: 'വേളാങ്കണ്ണി പെരുന്നാൾ' },
+  { id: 'schools', msg: { en: 'Plan your school or college tour', ml: 'പഠനയാത്ര പ്ലാൻ ചെയ്യൂ' }, months: [10, 11, 0, 1], type: 'school', to: '', en: 'School & college tours', ml: 'സ്കൂൾ & കോളേജ് ടൂറുകൾ' },
+  { id: 'weddings', msg: { en: 'Plan your wedding transport', ml: 'കല്യാണയാത്ര പ്ലാൻ ചെയ്യൂ' }, months: [7, 8, 0, 1, 2, 3, 4], type: 'wedding', to: '', en: 'Wedding season', ml: 'കല്യാണ സീസൺ' },
+  { id: 'summer', msg: { en: 'Plan a summer family trip', ml: 'വേനലവധി യാത്ര പ്ലാൻ ചെയ്യൂ' }, months: [3, 4], type: 'family', to: '', en: 'Summer vacation trips', ml: 'വേനലവധി യാത്രകൾ' },
+  { id: 'holidays', msg: { en: 'Book an Onam or Christmas trip', ml: 'ഓണം / ക്രിസ്മസ് യാത്ര ബുക്ക് ചെയ്യൂ' }, months: [7, 8, 11], type: 'family', to: '', en: 'Onam & Christmas holidays', ml: 'ഓണം & ക്രിസ്മസ് അവധി' },
 ];
 // The season to feature on the home page this month (first match wins), on the client only.
 export function featuredSeason(month) {
@@ -98,14 +98,14 @@ export const FAQ = [
 
 // Real photos for the "From the road" wall. Tags are scene types only (exact places not confirmed).
 export const GALLERY = [
-  { src: '/img/hill-road.jpg', tag: 'hills' }, { src: '/img/temple-arch.jpg', tag: 'temple' },
-  { src: '/img/beach-blue.jpg', tag: 'coast' }, { src: '/img/night-lights.jpg', tag: 'night' },
-  { src: '/img/mist.jpg', tag: 'hills' }, { src: '/img/church.jpg', tag: 'church' },
-  { src: '/img/coast-road.jpg', tag: 'coast' }, { src: '/img/dusk-lights.jpg', tag: 'night' },
-  { src: '/img/green-mountain.jpg', tag: 'hills' }, { src: '/img/kerala-temple.jpg', tag: 'temple' },
-  { src: '/img/bamboo-forest.jpg', tag: 'forest' }, { src: '/img/viewpoint-clouds.jpg', tag: 'hills' },
-  { src: '/img/fleet-red-soil.jpg', tag: 'fleet' }, { src: '/img/temple-traditional.jpg', tag: 'temple' },
-  { src: '/img/green-valley.jpg', tag: 'hills' }, { src: '/img/minibus.jpg', tag: 'fleet' },
+  { src: '/img/hill-road.webp', tag: 'hills' }, { src: '/img/temple-arch.webp', tag: 'temple' },
+  { src: '/img/beach-blue.webp', tag: 'coast' }, { src: '/img/night-lights.webp', tag: 'night' },
+  { src: '/img/mist.webp', tag: 'hills' }, { src: '/img/church.webp', tag: 'church' },
+  { src: '/img/coast-road.webp', tag: 'coast' }, { src: '/img/dusk-lights.webp', tag: 'night' },
+  { src: '/img/green-mountain.webp', tag: 'hills' }, { src: '/img/kerala-temple.webp', tag: 'temple' },
+  { src: '/img/bamboo-forest.webp', tag: 'forest' }, { src: '/img/viewpoint-clouds.webp', tag: 'hills' },
+  { src: '/img/fleet-red-soil.webp', tag: 'fleet' }, { src: '/img/temple-traditional.webp', tag: 'temple' },
+  { src: '/img/green-valley.webp', tag: 'hills' }, { src: '/img/minibus.webp', tag: 'fleet' },
 ];
 
 export const ALL_PATHS = [

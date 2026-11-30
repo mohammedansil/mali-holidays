@@ -20,6 +20,9 @@
   --red-soft: oklch(0.45 0.16 24 / 0.1);
   --laterite: oklch(0.62 0.11 48);
 
+  --on-dark: var(--paper);
+  --on-accent: var(--on-dark);
+
   --line: oklch(0.2 0.018 40 / 0.09);
   --line-strong: oklch(0.2 0.018 40 / 0.18);
 

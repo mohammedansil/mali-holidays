@@ -29,7 +29,7 @@ export default function Seasons({ only }) {
   const go = (s) => plan({ type: s.type, to: s.to });
 
   return (
-    <section className={`seasons ${only ? 'seasons--compact' : ''}`} id="seasons" ref={root} data-sound="rain" aria-labelledby="seasons-title">
+    <section className={`seasons ${only ? 'seasons--compact' : ''}`} id="seasons" ref={root} data-sound="rain" aria-labelledby={only ? undefined : 'seasons-title'}>
       {!only && (
         <div className="wrap seasons__head">
           <span className="label">{t.seasons.eyebrow}</span>
@@ -52,20 +52,23 @@ export default function Seasons({ only }) {
             ))}
           </div>
           {list.map((s, k) => (
-            <button
+            <div
               key={s.id}
               className={`seasons__row season ${hover === k ? 'is-hover' : ''} ${month != null && s.months.includes(month) ? 'is-busy' : ''}`}
               role="row"
               onPointerEnter={() => setHover(k)} onPointerLeave={() => setHover(null)} onFocus={() => setHover(k)} onBlur={() => setHover(null)}
-              onClick={() => go(s)}
-              data-cursor="Plan"
-              aria-label={`${s[lang]} — ${t.seasons.book}`}
             >
-              <span role="rowheader" className="seasons__name">{s[lang]}</span>
+              <span role="rowheader" className="seasons__name">
+                <button type="button" onClick={() => go(s)} data-cursor="Plan"
+                  aria-label={`${s[lang]} — ${t.seasons.book}`}
+                  aria-description={s.months.map((i) => MONTHS[lang][i]).join(', ')}>
+                  {s[lang]}
+                </button>
+              </span>
               {Array.from({ length: 12 }, (_, i) => (
                 <span role="cell" key={i} className={`season__cell ${s.months.includes(i) ? 'is-on' : ''} ${i === month ? 'is-now' : ''}`} />
               ))}
-            </button>
+            </div>
           ))}
         </div>
       </div>
