@@ -71,3 +71,11 @@ Send one test enquiry with **"Email it to us"** on the live site. FormSubmit ema
 Change the file → commit → push. Cloudflare rebuilds in about a minute.
 
 To check locally first: `npm install`, then `npm run build && npm run preview` → http://localhost:4173
+
+---
+
+## Tap counter + analytics (set up 2026-11-30)
+- **Visitors:** Cloudflare → Analytics & logs → Web analytics → maliholidays.com (automatic, no cookies).
+- **Button taps** (WhatsApp, Call, email, trip builder, share card, sound): Cloudflare → Storage & databases → Workers KV → `mali-stats`.
+  Keys look like `2026-11-30:whatsapp` (all pages) and `2026-11-30:whatsapp:/routes/velankanni/` (per page).
+- The Pages project has a KV binding named `STATS` → `mali-stats` (Settings → Bindings).
