@@ -9,14 +9,14 @@ import ShareCard from '../components/ShareCard.jsx';
 import { track } from '../lib/track.js';
 import { sfx } from '../lib/sound.js';
 
-// FormSubmit relays to the owner's inbox. The very first submission sends an activation
-// email to CONTACT.email — the owner must click it once before emails start arriving.
-const ENDPOINT = `https://formsubmit.co/ajax/${CONTACT.email}`;
+// Enquiries go to our own server function (functions/api/enquiry.js), which emails the owner via
+// Cloudflare Email Sending and keeps a 30-day copy. The owner's address never reaches the browser.
+const ENDPOINT = '/api/enquiry';
 const MAX = FLEET[FLEET.length - 1].seats;
 
 // Inline "mad-lib" sentence form: the enquiry reads like a sentence.
 export default function PlanTrip() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { people, setPeople, type, setType, to, setTo } = usePlan();
   const [f, setF] = useState({ from: '', date: '', days: '', name: '', phone: '', hp: '' });
   const [status, setStatus] = useState('idle');
@@ -40,16 +40,24 @@ export default function PlanTrip() {
     if (f.hp) return; // bot trap
     setStatus('sending');
     track('email');
+    // Never hang and never claim success unless the service really confirms it.
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
     try {
       const r = await fetch(ENDPOINT, {
         method: 'POST',
+        signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ _subject: `Trip enquiry — ${people} people, ${payload.type}`, _template: 'table', _captcha: 'false', message: msg, ...payload }),
+        body: JSON.stringify({ ...payload, lang, page: location.pathname, hp: f.hp }),
       });
-      setStatus(r.ok ? 'sent' : 'error');
-      if (r.ok) sfx('ding');
+      let j = {};
+      try { j = await r.json(); } catch { j = {}; }
+      if (r.ok && j.ok) { setStatus('sent'); sfx('ding'); }
+      else setStatus(j.error === 'phone' ? 'phone' : j.error === 'rate' ? 'rate' : 'error');
     } catch {
       setStatus('error');
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -89,7 +97,7 @@ export default function PlanTrip() {
 
         <div className="plan__who">
           <label><span>{t.plan.name}</span><input value={f.name} onChange={set('name')} autoComplete="name" /></label>
-          <label><span>{t.plan.phone}</span><input value={f.phone} onChange={set('phone')} type="tel" inputMode="tel" autoComplete="tel" /></label>
+          <label><span>{t.plan.phone}</span><input value={f.phone} onChange={set('phone')} type="tel" inputMode="tel" autoComplete="tel" minLength={7} required /></label>
           <input className="sr-only" tabIndex={-1} autoComplete="off" value={f.hp} onChange={set('hp')} aria-hidden="true" />
         </div>
 
@@ -107,7 +115,9 @@ export default function PlanTrip() {
         </div>
         <p className="plan__status" role="status">
           {status === 'sent' && t.plan.sent}
-          {status === 'error' && t.plan.err}
+          {status === 'phone' && t.plan.needPhone}
+          {status === 'rate' && t.plan.rate}
+          {status === 'error' && (<>{t.plan.err} <a href={waLink(msg)} target="_blank" rel="noopener" className="plan__fallback">{t.plan.wa} →</a></>)}
         </p>
         <p className="plan__note">{t.plan.note}</p>
       </form>
