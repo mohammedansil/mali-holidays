@@ -5,7 +5,6 @@ export const CONTACT = {
   phones: ['+919645909124', '+919447983833'],
   phonesDisplay: ['96459 09124', '94479 83833'],
   whatsapp: '919645909124', // primary WhatsApp line (both numbers have WhatsApp)
-  email: 'mohadanxil@gmail.com',
   instagram: 'https://www.instagram.com/mali_holidays/',
   google: 'https://maps.app.goo.gl/BBR5AKgibRqb67zc7',
   mapEmbed:
