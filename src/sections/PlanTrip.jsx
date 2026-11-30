@@ -40,16 +40,24 @@ export default function PlanTrip() {
     if (f.hp) return; // bot trap
     setStatus('sending');
     track('email');
+    // Never hang and never claim success unless the service really confirms it.
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
     try {
       const r = await fetch(ENDPOINT, {
         method: 'POST',
+        signal: ctl.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ _subject: `Trip enquiry — ${people} people, ${payload.type}`, _template: 'table', _captcha: 'false', message: msg, ...payload }),
       });
-      setStatus(r.ok ? 'sent' : 'error');
-      if (r.ok) sfx('ding');
+      let ok = false;
+      try { const j = await r.json(); ok = r.ok && (j.success === true || j.success === 'true'); } catch { ok = false; }
+      setStatus(ok ? 'sent' : 'error');
+      if (ok) sfx('ding');
     } catch {
       setStatus('error');
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -107,7 +115,7 @@ export default function PlanTrip() {
         </div>
         <p className="plan__status" role="status">
           {status === 'sent' && t.plan.sent}
-          {status === 'error' && t.plan.err}
+          {status === 'error' && (<>{t.plan.err} <a href={waLink(msg)} target="_blank" rel="noopener" className="plan__fallback">{t.plan.wa} →</a></>)}
         </p>
         <p className="plan__note">{t.plan.note}</p>
       </form>

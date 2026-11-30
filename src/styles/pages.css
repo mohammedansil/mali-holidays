@@ -332,3 +332,5 @@ html[lang='ml'] .hero__season { font-size: 0.95rem; }
 .guide__text .btn { margin-top: 2rem; }
 .guide__mlnote { padding: 0.8rem 1rem; background: var(--red-soft); border-left: 3px solid var(--red); }
 @media (max-width: 900px) { .guide__body { grid-template-columns: 1fr; } .guide__aside { position: relative; top: 0; } }
+
+.plan__fallback { display: inline-block; margin-left: 0.4rem; color: var(--red); font-weight: 700; border-bottom: 1px solid currentColor; }
